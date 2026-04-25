@@ -1,0 +1,22 @@
+services:
+  aster-webhook:
+    image: ghcr.io/3641213/quantier-aster-webhook:20260426-003807
+    restart: unless-stopped
+    ports:
+      - "3002:3002"
+    environment:
+      NODE_ENV: production
+      PORT: 3002
+      APP_NAME: aster-webhook
+      APP_VERSION: 0.1.0
+      ASTER_API_URL: ${ASTER_API_URL:-https://fapi.asterdex.com}
+      ASTER_USER_ADDRESS: ${ASTER_USER_ADDRESS}
+      ASTER_SIGNER_ADDRESS: ${ASTER_SIGNER_ADDRESS}
+      ASTER_SIGNER_PRIVATE_KEY: ${ASTER_SIGNER_PRIVATE_KEY}
+      WEBHOOK_SECRET: ${WEBHOOK_SECRET}
+      USE_REAL_ASTER: ${USE_REAL_ASTER:-true}
+      ASTER_DEFAULT_LEVERAGE: ${ASTER_DEFAULT_LEVERAGE:-20}
+      MAX_QUANTITY: ${MAX_QUANTITY:-0.0002}
+      MAX_CLOCK_SKEW_MS: ${MAX_CLOCK_SKEW_MS:-5000}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:3005,http://localhost:3000}
+
